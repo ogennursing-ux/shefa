@@ -604,11 +604,24 @@ footer{background:#0d1b2a;padding:50px 5% 28px;color:rgba(255,255,255,.55)}
 </div>
 
 <script>
+// Business WhatsApp number that leads are delivered to (052-7205020).
+var LEAD_WHATSAPP='972527205020';
 function submitForm(){
   var c=document.getElementById('f-company').value.trim();
   var n=document.getElementById('f-name').value.trim();
   var p=document.getElementById('f-phone').value.trim();
+  var sector=document.getElementById('f-sector').value.trim();
+  var count=document.getElementById('f-count').value.trim();
   if(!c||!n||!p){alert('נא למלא שם חברה, שם איש קשר וטלפון');return;}
+  // Deliver the lead to the business via WhatsApp with all details prefilled,
+  // so a submitted form actually reaches someone instead of vanishing.
+  var msg='בקשת הצעת מחיר מהאתר:\n'+
+    'חברה: '+c+'\n'+
+    'איש קשר: '+n+'\n'+
+    'טלפון: '+p+'\n'+
+    (sector?'תחום: '+sector+'\n':'')+
+    (count?'כמות עובדים: '+count+'\n':'');
+  window.open('https://wa.me/'+LEAD_WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
   document.getElementById('success-msg').style.display='block';
   document.querySelector('.submit-btn').disabled=true;
   document.querySelector('.submit-btn').style.background='#9ca3af';
